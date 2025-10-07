@@ -5,6 +5,10 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
+import okhttp3.*
+import org.json.JSONObject
+import java.io.IOException
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -35,6 +39,38 @@ class DatoPerturbador : Fragment() {
     ): View? {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_dato_perturbador, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val labeldato : TextView = view.findViewById<TextView>(R.id.labelDato)
+        val client = OkHttpClient()
+        val request = Request.Builder()
+            .url("http://monsterballgo.com/api/datoperturbador")
+            .build()
+        client.newCall(request).enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException)
+            {
+                labeldato.text = "Request Failed"
+
+            }
+
+            override fun onResponse(call: Call, response: Response)
+            {
+                response.body.string()?.let { responseBody ->
+                    val json = JSONObject(responseBody)
+                    labeldato.text = json.optString("text", "texto vacio")
+                }
+                /*
+                response.body?.string()?.let { responseBody ->
+                    val json = JSONObject(responseBody)
+                    val textValue = json.optString("text", "No text field")
+                    runOnUiThread {
+                        textView.text = textValue
+                    }
+                }*/
+            }
+        })
     }
 
     companion object {
