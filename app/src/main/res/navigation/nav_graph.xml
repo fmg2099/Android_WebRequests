@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/fragmentMainMenu">
+
+    <fragment
+        android:id="@+id/detailsPaco"
+        android:name="com.example.ejemplonavigation.DetailsPaco"
+        android:label="fragment_details_paco"
+        tools:layout="@layout/fragment_details_paco" />
+    <fragment
+        android:id="@+id/detailsLola"
+        android:name="com.example.ejemplonavigation.DetailsLola"
+        android:label="fragment_details_lola"
+        tools:layout="@layout/fragment_details_lola" />
+    <fragment
+        android:id="@+id/fragmentMainMenu"
+        android:name="com.example.ejemplonavigation.FragmentMainMenu"
+        android:label="fragment_main_menu"
+        tools:layout="@layout/fragment_main_menu" >
+        <action
+            android:id="@+id/action_fragmentMainMenu_to_detailsPaco"
+            app:destination="@id/detailsPaco" />
+        <action
+            android:id="@+id/action_fragmentMainMenu_to_detailsLola"
+            app:destination="@id/detailsLola" />
+        <action
+            android:id="@+id/action_fragmentMainMenu_to_datoPerturbador"
+            app:destination="@id/datoPerturbador" />
+    </fragment>
+    <fragment
+        android:id="@+id/datoPerturbador"
+        android:name="com.example.ejemplonavigation.DatoPerturbador"
+        android:label="fragment_dato_perturbador"
+        tools:layout="@layout/fragment_dato_perturbador" />
+</navigation>
