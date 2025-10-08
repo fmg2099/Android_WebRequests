@@ -1,10 +1,14 @@
 package com.example.ejemplonavigation
 
+import android.graphics.BitmapFactory
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.ProgressBar
 import android.widget.TextView
 import okhttp3.*
 import org.json.JSONObject
@@ -43,7 +47,20 @@ class DatoPerturbador : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         val labeldato : TextView = view.findViewById<TextView>(R.id.labelDato)
+        val imageHolder: ImageView = view.findViewById<ImageView>(R.id.imageHolder)
+        val imageProgressBar: ProgressBar = view.findViewById<ProgressBar>(R.id.imageProgressBar)
+        val imageUrl : String = "https://cataas.com/cat?width=800&height=800"
+
+        //activar la barra de progreso antes de hacer el request
+        //existen tres valores para la barra de progreso: VISIBLE, INVISIBLE y GONE
+        // INVISIBLE oculta la barra de progreso pero sigue ocupando espacio en la pantalla,
+        // mientras que GONE oculta la barra de progreso y ya no ocupa espacio en la pantalla
+        activity?.runOnUiThread {
+            imageProgressBar.visibility = View.VISIBLE
+        }
+
         val client = OkHttpClient()
         val request = Request.Builder()
             .url("http://monsterballgo.com/api/datoperturbador")
@@ -52,23 +69,32 @@ class DatoPerturbador : Fragment() {
             override fun onFailure(call: Call, e: IOException)
             {
                 labeldato.text = "Request Failed"
-
             }
 
             override fun onResponse(call: Call, response: Response)
             {
                 response.body.string()?.let { responseBody ->
                     val json = JSONObject(responseBody)
-                    labeldato.text = json.optString("text", "texto vacio")
-                }
-                /*
-                response.body?.string()?.let { responseBody ->
-                    val json = JSONObject(responseBody)
-                    val textValue = json.optString("text", "No text field")
-                    runOnUiThread {
-                        textView.text = textValue
+                    activity?.runOnUiThread {
+                        labeldato.text = json.optString("text", "texto vacio")
                     }
-                }*/
+                }
+            }
+        })
+
+        val imageRequest = Request.Builder().url(imageUrl).build()
+        client.newCall(imageRequest).enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) {
+                Log.e("DatoPerturbador", "Error al descargar la imagen", e)
+            }
+            override fun onResponse(call: Call, response: Response) {
+                response.body.byteStream().let{ inputStream ->
+                    val bitmap = BitmapFactory.decodeStream(inputStream)
+                    activity?.runOnUiThread {
+                        imageProgressBar.visibility = View.GONE
+                        imageHolder.setImageBitmap(bitmap)
+                    }
+                }
             }
         })
     }

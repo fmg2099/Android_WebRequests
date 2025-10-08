@@ -11,22 +11,41 @@
         android:layout_width="299dp"
         android:layout_height="201dp"
         android:text="@string/hello_blank_fragment"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageView3"
+        app:layout_constraintTop_toBottomOf="@+id/frameLayout"
         app:layout_constraintVertical_bias="0.25" />
 
-    <ImageView
-        android:id="@+id/imageView3"
-        android:layout_width="267dp"
-        android:layout_height="270dp"
-        android:src="@drawable/person_using_phone"
+    <FrameLayout
+        android:id="@+id/frameLayout"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.13999999"
-        app:srcCompat="@drawable/person_using_phone" />
+        app:layout_constraintVertical_bias="0.13999999">
+
+        <ImageView
+            android:id="@+id/imageHolder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/an_image_of_a_cat"
+            android:scaleType="centerCrop"
+            app:srcCompat="@drawable/person_using_phone"
+            tools:srcCompat="@drawable/person_using_phone" />
+
+        <ProgressBar
+            android:id="@+id/imageProgressBar"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" /> <!-- Start with it hidden -->
+
+    </FrameLayout>
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
